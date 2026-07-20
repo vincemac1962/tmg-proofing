@@ -29,8 +29,8 @@ class AppMailer extends Mailable
      */
     public function build()
     {
-        return $this->from('proofing@time-cdn.co.uk', 'Proofing Team')
-            ->replyTo('proofing@time-cdn.co.uk', 'Proofing Team')
+        return $this->from('admin@mg.tmg-proofing.com', 'Proofing Team')
+            ->replyTo('admin@mg.tmg-proofing.com', 'Proofing Team')
             ->subject($this->data['subject'])
             ->text('emails.proofing_email_plain')
             ->view('emails.proofing_email')
