@@ -101,7 +101,6 @@
                 <!-- Right Column -->
                 <div style="flex: 1; text-align: left;">
                     {{ $proofingCompany->email_signatory }}<br>
-                    {{ $proofingCompany->signatory_role }}<br>
                     @if($proofingCompany->telephone_1) {{ $proofingCompany->telephone_1 }}<br> @endif
                     @if($proofingCompany->telephone_2) {{ $proofingCompany->telephone_2 }}<br> @endif
                     @if($proofingCompany->telephone_3) {{ $proofingCompany->telephone_3 }}<br> @endif

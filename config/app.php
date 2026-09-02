@@ -17,7 +17,7 @@ return [
     | this file is EXCLUDED from the git repository from 02/09/2025
     */
 
-    'name' => env('APP_NAME', 'Time Proofing'),
+    'name' => env('APP_NAME', 'TMG Proofing'),
 
     /*
     |--------------------------------------------------------------------------

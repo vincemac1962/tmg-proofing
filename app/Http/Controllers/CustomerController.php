@@ -60,7 +60,8 @@ class CustomerController extends Controller
     }
 
     // Collect list of countries from the customers table
-    public function getCountries()
+    // Changed to hard coded list
+    /*public function getCountries()
     {
         return Customer::select('customer_country')
             ->distinct()
@@ -69,6 +70,11 @@ class CustomerController extends Controller
             ->sort()
             ->values()
             ->toArray();
+    } */
+
+    public function getCountries()
+    {
+        return ['Canada', 'Ireland', 'United Kingdom', 'USA'];
     }
 
     public function create()
