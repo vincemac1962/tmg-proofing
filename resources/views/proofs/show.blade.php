@@ -1,5 +1,6 @@
 @php
     use Illuminate\Support\Facades\Storage;
+    $resolvedCustomerId = $customerId ?? $proof->proofingJob->customer_id ?? null;
 @endphp
 
 
@@ -112,6 +113,14 @@
                 @endif
 
             </div>
+
+        <div class="col-span-1 text-center">
+            <a
+                    class="btn btn-primary text-blue-800 hover:text-blue-600 dark:text-gray-100 dark:hover:text-gray-400"
+                    href="{{ route('approvals.create', ['proof_id' => $proof->id, 'customer_id' => $customerId]) }}"
+            >
+                Add Approval
+            </a>
 
 
 

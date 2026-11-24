@@ -14,6 +14,7 @@ class Approval extends Model
     protected $fillable = [
         'proof_id',
         'customer_id',
+        'contract_reference',
         'approved_at',
         'approved_by'
     ];

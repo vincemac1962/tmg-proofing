@@ -4,6 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Models\Approval;
 use Illuminate\Http\Request;
+use App\Models\Proof;
+use App\Models\Activity;
+use App\Models\ProofingJob;
 
 class ApprovalController extends Controller
 {
@@ -43,8 +46,28 @@ class ApprovalController extends Controller
             'approved_by' => 'required|string|max:50'
         ]);
 
-        Approval::create($validated);
-        return redirect()->route('approvals.index');
+        $proof = Proof::with('proofingJob')->findOrFail($validated['proof_id']);
+
+        approval::create([
+            'proof_id' => $validated['proof_id'],
+            'customer_id' => $validated['customer_id'],
+            'contract_reference' => $proof->proofingJob?->contract_reference,
+            'approved_at' => $validated['approved_at'],
+            'approved_by' => $validated['approved_by'],
+        ]);
+
+        $proofingJob = $proof->proofingJob;
+        if ($proofingJob) {
+            $proofingJob->update(['status' => 'approved']);
+
+            Activity::create([
+                'job_id' => $proof->job_id,
+                'user_id' => auth()->id(),
+                'activity_type' => 'Admin Approval',
+                'ip_address' => '0.0.0.0',
+            ]);
+    }
+        return redirect()->route('dashboard');
     }
 
     public function edit(Approval $approval)
