@@ -61,7 +61,7 @@ return [
     'url' => env('APP_URL', 'https://phplaravel-851666-5778396.cloudwaysapps.com/'),
 
     /*'base_login_url' => 'http://127.0.0.1:8000/login',*/
-    'base_login_url' => 'https://phplaravel-851666-5778396.cloudwaysapps.com/login',
+    'base_login_url' => env('APP_BASE_LOGIN_URL', env('APP_URL') . '/login'),
 
     'asset_url' => env('ASSET_URL'),
 
