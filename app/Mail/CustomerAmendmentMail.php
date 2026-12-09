@@ -53,14 +53,6 @@ use Illuminate\Support\Facades\Log;
         return $this->view('emails.customer_amendment')
             ->text('emails.customer_amendment_plain')
             ->replyTo($this->proofingCompany->email_address)
-            ->subject($this->subject)
-            ->attach(public_path('storage/images/' . $this->logo), [
-                'as' => $this->logo,
-                'mime' => 'image/svg+xml',
-            ])
-            ->with([
-                'logo_src' => 'cid:' . $this->logo,
-                'mime' => 'image/png',
-            ]);
+            ->subject($this->subject);
     }
 }

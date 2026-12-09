@@ -53,14 +53,6 @@ use Illuminate\Support\Facades\Log;
         return $this->view('emails.customer_login')
             ->text('emails.customer_login_plain')
             ->replyTo($this->proofingCompany->email_address)
-            ->subject('Your Login Details')
-            ->attach(public_path('storage/images/' . $this->logo), [
-                'as' => $this->logo,
-                'mime' => 'image/svg+xml',
-            ])
-            ->with([
-                'logo_src' => 'cid:' . $this->logo,
-                'mime' => 'image/png',
-            ]);
+            ->subject('Your Login Details');
     }
 }
